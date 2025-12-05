@@ -103,6 +103,7 @@ def get_owner_panel_keyboard() -> ReplyKeyboardMarkup:
         [KeyboardButton("➕ Tambah VIP"), KeyboardButton("➕ Tambah VVIP")],
         [KeyboardButton("🎁 Buat Redeem"), KeyboardButton("📝 Lihat Redeem")],
         [KeyboardButton("🚫 Ban User"), KeyboardButton("✅ Unban User")],
+        [KeyboardButton("🤖 Manage Bots"), KeyboardButton("📈 Metrics")],
         [KeyboardButton("🔙 KEMBALI 🔙")]
     ]
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
@@ -113,5 +114,62 @@ def get_redeem_type_keyboard() -> ReplyKeyboardMarkup:
         [KeyboardButton("🎲 RANDOM CODE")],
         [KeyboardButton("✍️ CUSTOM CODE")],
         [KeyboardButton("❌ BATAL ❌")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+
+def get_maintenance_keyboard() -> ReplyKeyboardMarkup:
+    keyboard = [
+        [KeyboardButton("🧹 Clear Cache"), KeyboardButton("🔄 Reset Sessions")],
+        [KeyboardButton("📊 DB Optimize"), KeyboardButton("🗑️ Clean Logs")],
+        [KeyboardButton("🔃 Restart Tasks")],
+        [KeyboardButton("🔙 KEMBALI 🔙")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+
+def get_bot_system_keyboard() -> ReplyKeyboardMarkup:
+    keyboard = [
+        [KeyboardButton("🔑 Bot Tokens"), KeyboardButton("📡 Webhooks")],
+        [KeyboardButton("🔄 Auto Restart"), KeyboardButton("📝 Logging")],
+        [KeyboardButton("🔐 Security"), KeyboardButton("🚀 Performance")],
+        [KeyboardButton("🔙 KEMBALI 🔙")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+
+def get_bot_management_keyboard() -> ReplyKeyboardMarkup:
+    keyboard = [
+        [KeyboardButton("➕ Add New Bot"), KeyboardButton("📋 List Bots")],
+        [KeyboardButton("▶️ Start Bot"), KeyboardButton("🛑 Stop Bot")],
+        [KeyboardButton("📊 Bot Stats"), KeyboardButton("🔄 Restart Bot")],
+        [KeyboardButton("🗑️ Delete Bot")],
+        [KeyboardButton("🔙 KEMBALI 🔙")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+
+def get_monitoring_keyboard() -> ReplyKeyboardMarkup:
+    keyboard = [
+        [KeyboardButton("📊 System Metrics"), KeyboardButton("📈 Bot Stats")],
+        [KeyboardButton("🔔 View Alerts"), KeyboardButton("📝 View Logs")],
+        [KeyboardButton("⏰ Response Times"), KeyboardButton("❌ Error Rates")],
+        [KeyboardButton("🔙 KEMBALI 🔙")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+
+def get_role_duration_keyboard() -> ReplyKeyboardMarkup:
+    keyboard = [
+        [KeyboardButton("1 Hari"), KeyboardButton("7 Hari")],
+        [KeyboardButton("30 Hari"), KeyboardButton("90 Hari")],
+        [KeyboardButton("❌ BATAL ❌")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+
+def get_confirm_keyboard() -> ReplyKeyboardMarkup:
+    keyboard = [
+        [KeyboardButton("✅ KONFIRMASI"), KeyboardButton("❌ BATAL ❌")]
     ]
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
