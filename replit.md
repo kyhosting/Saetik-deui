@@ -16,14 +16,16 @@ Bot Telegram premium berbasis Pyrogram v2 dengan SQLite database lokal. Bot ini 
 ├── core/                       # Core modules
 │   ├── database.py             # SQLite connection & models
 │   ├── security.py             # AES-256 encryption
-│   ├── logger.py               # Logging system
+│   ├── logger.py               # Logging system with rotation
 │   ├── error_handler.py        # Error handling
-│   └── background_tasks.py     # Auto tasks
+│   ├── bot_manager.py          # Multi-bot management system
+│   ├── monitoring.py           # Metrics, alerts, dashboard
+│   └── background_tasks.py     # Auto tasks & health checks
 ├── handlers/                   # Command handlers
 │   ├── start.py                # /start command
-│   ├── menu.py                 # Menu system
+│   ├── menu.py                 # Menu system (13 buttons)
 │   ├── verify.py               # Group verification
-│   ├── owner.py                # Owner panel
+│   ├── owner.py                # Owner panel + bot management
 │   ├── redeem.py               # Redeem system
 │   └── file_commands/          # File processing features
 │       ├── buat_admin_navy.py  # 3 Mode (A, B, C)
@@ -43,7 +45,7 @@ Bot Telegram premium berbasis Pyrogram v2 dengan SQLite database lokal. Bot ini 
 │   ├── vcf_utils.py            # VCF processing
 │   └── session_manager.py      # Session management
 ├── tmp/                        # Temporary files (auto delete)
-└── logs/                       # Log files
+└── logs/                       # Log files with rotation
 ```
 
 ## Features
@@ -53,6 +55,21 @@ Bot Telegram premium berbasis Pyrogram v2 dengan SQLite database lokal. Bot ini 
 - **VIP**: Full access (50 daily operations)
 - **VVIP**: Premium access (100 daily operations)
 - **OWNER**: Unlimited access + management
+
+### 13 Menu Buttons (All Functional)
+1. **Menu Utama** - Main menu with all file tools
+2. **STATUS** - View account status
+3. **VIP** - VIP membership info
+4. **VVIP** - VVIP membership info
+5. **Profil** - Detailed user profile
+6. **Redeem** - Redeem VIP/VVIP codes
+7. **Monitoring Bot** - System metrics (owner only)
+8. **Maintenance** - Cache/session cleanup (owner only)
+9. **Manajemen Grup** - Group management (owner only)
+10. **Pengaturan Grup** - Group settings (owner only)
+11. **Sistem Bot** - Bot system settings (owner only)
+12. **Owner Panel** - User & bot management (owner only)
+13. **KEMBALI** - Back to start
 
 ### File Processing Tools
 1. **MSG → TXT**: Convert messages to text file
@@ -66,11 +83,25 @@ Bot Telegram premium berbasis Pyrogram v2 dengan SQLite database lokal. Bot ini 
 9. **CEK NAMA**: Check contact names
 10. **CREATE ADMIN/NAVY**: Create admin & navy contacts (3 modes)
 
+### Multi-Bot Management (Owner Panel)
+- Add new bots with encrypted token storage
+- Start/Stop/Restart managed bots
+- View bot statistics and status
+- Delete bots from management
+
+### Monitoring Dashboard (Owner)
+- System metrics (CPU, Memory, Disk)
+- Response time tracking
+- Error rate monitoring
+- Active alerts with notifications
+- Bot statistics
+
 ### Systems
 - **Redeem System**: VIP/VVIP code redemption
 - **Owner Panel**: User management, statistics, code generation
 - **Group Verification**: Required group membership
-- **Background Tasks**: Auto expiry check, temp cleanup
+- **Background Tasks**: Auto expiry check, temp cleanup, health checks
+- **Alert System**: Critical event notifications to owner
 
 ## Environment Variables
 
@@ -78,10 +109,10 @@ Required:
 - `TELEGRAM_BOT_TOKEN`: Bot token from @BotFather
 - `API_ID`: Telegram API ID from my.telegram.org
 - `API_HASH`: Telegram API Hash from my.telegram.org
-- `OWNER_ID`: Owner's Telegram user ID
 
 Optional:
-- `ENCRYPTION_KEY`: Key for AES-256 encryption
+- `OWNER_ID`: Owner's Telegram user ID (default: 8317563450)
+- `ENCRYPTION_KEY`: Key for persistent AES-256 encryption of multi-bot tokens (if not set, uses auto-generated key that won't persist across restarts)
 
 ## Tech Stack
 - Python 3.11+
@@ -90,6 +121,7 @@ Optional:
 - cryptography (AES-256-GCM encryption)
 - openpyxl (Excel processing)
 - vobject (VCF processing)
+- psutil (System monitoring)
 
 ## Running the Bot
 
@@ -97,18 +129,25 @@ Optional:
 python bot.py
 ```
 
-## Recent Changes
-- Initial Pyrogram v2 implementation
-- SQLite database integration
-- All 14 file processing features implemented
-- Session management system
-- Background tasks for auto cleanup
+## Recent Changes (December 2025)
+- Added comprehensive monitoring system (CPU/Memory/Disk metrics)
+- Implemented multi-bot management with encrypted token storage
+- Created alert system with Telegram notifications
+- Enhanced logging with rotation support
+- Added response time and error rate tracking
+- Implemented all 13 menu button handlers
+- Added background health checks and maintenance tasks
+- Session cleanup and expired user handling
 
 ## User Preferences
 - All interactions via keyboard buttons
 - Markdown formatting for messages
 - Auto-cleanup temporary files
 - Session tracking for multi-step processes
+- Response time target: < 2 seconds
+
+## Anti-Theft Protection
+Bot creator credit: @KIFZLDEV (must not be changed)
 
 ## Credits
 Created by: @KIFZLDEV

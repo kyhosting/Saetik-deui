@@ -41,13 +41,21 @@ class BotManager:
     _bots: Dict[int, BotInstance] = {}
     _security: Optional[Security] = None
     _db = None
+    _encryption_enabled = False
     
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super().__new__(cls)
             cls._bots = {}
-            encryption_key = os.getenv("ENCRYPTION_KEY", "default_key_change_me")
-            cls._security = Security(encryption_key)
+            encryption_key = os.getenv("ENCRYPTION_KEY", "")
+            if encryption_key:
+                cls._security = Security(encryption_key)
+                cls._encryption_enabled = True
+                logger.info("Bot token encryption enabled")
+            else:
+                cls._security = Security()
+                cls._encryption_enabled = False
+                logger.warning("ENCRYPTION_KEY not set - using auto-generated key. Bot tokens will not persist across restarts.")
         return cls._instance
     
     async def initialize(self):
@@ -112,6 +120,12 @@ class BotManager:
     async def add_bot(self, name: str, token: str, api_id: int = None, api_hash: str = None, created_by: int = None) -> Dict[str, Any]:
         if not self._validate_token_format(token):
             return {"success": False, "message": "Token format tidak valid"}
+        
+        if not self._encryption_enabled:
+            return {
+                "success": False, 
+                "message": "ENCRYPTION_KEY belum diatur! Set environment variable ENCRYPTION_KEY untuk menggunakan fitur multi-bot."
+            }
         
         encrypted_token = self._security.encrypt(token)
         
